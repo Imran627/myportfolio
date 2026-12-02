@@ -26,7 +26,7 @@ nav{display:flex;gap:26px;align-items:center}nav a:not(.btn){font-weight:500;fon
 .hero-art{position:relative;max-width:460px;margin-left:auto}
 .photo{border-radius:28px;overflow:hidden;aspect-ratio:1;background:var(--lime);border:6px solid #fff;box-shadow:0 24px 60px rgba(20,20,20,.18)}.photo img{width:100%;height:100%;object-fit:cover}
 .namecard{position:absolute;left:-30px;bottom:34px;display:flex;align-items:center;gap:12px;background:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.16)}
-.namecard img{width:44px;height:44px;border-radius:50%;object-fit:cover}.namecard small{display:block;color:var(--mut);font-size:.75rem}.namecard>i{background:var(--lime);width:30px;height:30px;display:grid;place-items:center;border-radius:6px;font-size:.75rem}
+.namecard img{width:44px;height:44px;border-radius:50%;object-fit:cover}.namecard small{display:block;color:var(--mut);font-size:.75rem}.namecard>i a{background:var(--lime);width:30px;height:30px;display:grid;place-items:center;border-radius:6px;font-size:.75rem}
 .float{position:absolute;width:54px;height:54px;display:grid;place-items:center;font-size:1.7rem;border-radius:14px;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.15);animation:bob 5s ease-in-out infinite}
 .f1{top:6%;left:-7%;color:#21759b}.f2{top:30%;right:-7%;color:#5e8e3e;animation-delay:-1s}.f3{top:-4%;right:25%;color:#e44d26;animation-delay:-2s}.f4{bottom:8%;right:-4%;color:#2965f1;animation-delay:-3s}.f5{top:55%;left:-9%;color:#d6a800;animation-delay:-4s}
 @keyframes bob{50%{transform:translateY(-12px)}}
