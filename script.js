@@ -1,7 +1,7 @@
 (() => {
   // 1) Get a free key at https://web3forms.com (enter your email, the key is emailed to you).
   // 2) Paste it below. Form messages will then arrive in that inbox.
-  const ACCESS_KEY = 'PASTE_YOUR_WEB3FORMS_ACCESS_KEY_HERE';
+  const ACCESS_KEY = 'be142c4c-03b0-431d-a3b7-e7de52b52f69';
   const CONTACT_EMAIL = 'imranalicoder@gmail.com';
 
   const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
