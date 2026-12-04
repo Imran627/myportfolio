@@ -100,35 +100,35 @@
 
 
 
-// document.addEventListener('contextmenu', function(e) {
-//     e.preventDefault();
-// });
+document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+});
 
-// document.addEventListener('keydown', function(e) {
+document.addEventListener('keydown', function(e) {
 
-//     // Disable F12
-//     if (e.key === 'F12') {
-//         e.preventDefault();
-//     }
+    // Disable F12
+    if (e.key === 'F12') {
+        e.preventDefault();
+    }
 
-//     // Disable Ctrl + Shift + I
-//     if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'i') {
-//         e.preventDefault();
-//     }
+    // Disable Ctrl + Shift + I
+    if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'i') {
+        e.preventDefault();
+    }
 
-//     // Disable Ctrl + Shift + J
-//     if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'j') {
-//         e.preventDefault();
-//     }
+    // Disable Ctrl + Shift + J
+    if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'j') {
+        e.preventDefault();
+    }
 
-//     // Disable Ctrl + U
-//     if (e.ctrlKey && e.key.toLowerCase() === 'u') {
-//         e.preventDefault();
-//     }
+    // Disable Ctrl + U
+    if (e.ctrlKey && e.key.toLowerCase() === 'u') {
+        e.preventDefault();
+    }
 
-//     // Disable Ctrl + Shift + C
-//     if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'c') {
-//         e.preventDefault();
-//     }
+    // Disable Ctrl + Shift + C
+    if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'c') {
+        e.preventDefault();
+    }
 
-// });
+});
