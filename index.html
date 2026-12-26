@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <div class="topbar"><div class="wrap">
@@ -29,6 +30,7 @@
       <a href="#contact" class="btn btn-sm">Let's Talk</a>
     </nav>
   </div>
+  <i class="prog" id="prog" aria-hidden="true"></i>
 </header>
 
 <main>
@@ -42,8 +44,8 @@
       <div class="cta"><a href="#work" class="btn">View My Work <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="#contact" class="btn btn-ghost"><i class="play fa-solid fa-comment-dots"></i> Let's Talk</a></div>
     </div>
     <div class="hero-art">
-      <div class="photo"><img src="images/projects/me.jpeg" alt="Imran Ali, WordPress and Shopify developer" width="700" height="700" fetchpriority="high"></div>
-      <div class="namecard"><img src="images/projects/me.jpeg" alt=""><div><b>Imran Ali</b><small>WordPress &amp; Shopify Dev</small></div><a href="https://wa.me/923043238381" target="_blank" rel="noopener noreferrer">
+      <div class="photo"><img src="images/projects/me.webp" alt="Imran Ali, WordPress and Shopify developer" width="700" height="700" fetchpriority="high"></div>
+      <div class="namecard"><img src="images/projects/me.webp" alt=""><div><b>Imran Ali</b><small>WordPress &amp; Shopify Dev</small></div><a href="https://wa.me/923043238381" target="_blank" rel="noopener noreferrer">
 <i class="fa-brands fa-whatsapp"></i></a></div>
       <span class="float f1" title="WordPress"><i class="fa-brands fa-wordpress"></i></span>
       <span class="float f2" title="Shopify"><i class="fa-brands fa-shopify"></i></span>
@@ -114,7 +116,7 @@
       </div>
 
       <div class="skill reveal">
-        <img src="https://cdn.simpleicons.org/elementor/92003B" alt="Elementor" class="skill-icon">
+        <i class="fa-brands fa-elementor"></i>
         Elementor
         <div class="bar"><span style="--w:94%"></span></div>
       </div>
@@ -211,21 +213,123 @@
       <h2>Some Of My Recent <span class="hl">Works</span></h2>
     </div>
 
-    <div class="filters" role="tablist">
-      <button class="chip on" data-f="all">All Projects</button>
-      <button class="chip" data-f="wordpress">WordPress</button>
-      <button class="chip" data-f="shopify">Shopify</button>
-      <button class="chip" data-f="woocommerce">WooCommerce</button>
-      <button class="chip" data-f="customization">Customization</button>
+    <!-- Featured projects: large cards that stack while scrolling -->
+    <div class="feats">
+      <article class="feat" style="--c:#2e1f17">
+        <div class="feat-txt">
+          <span class="pill">Shopify</span>
+          <h3>Voltrexis</h3>
+          <p>Modern Shopify store with clean product pages and a custom product inquiry system, allowing customers to select products and submit inquiries without an online checkout process.</p>
+          <a href="https://voltrexis.com/" class="btn" target="_blank" rel="noopener">Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+        <a class="shot" href="https://voltrexis.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <span class="bar-top">voltrexis.com</span>
+          <img src="images/projects/volterixs.webp" alt="" width="1200" height="573" loading="lazy">
+        </a>
+      </article>
+      <article class="feat" style="--c:#12291f">
+        <div class="feat-txt">
+          <span class="pill">Shopify</span>
+          <h3>TimeZone Pakistan</h3>
+          <p>Watch store with a premium look, product spotlights and fast browsing.</p>
+          <a href="https://timezonepk.com/" class="btn" target="_blank" rel="noopener">Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+        <a class="shot" href="https://timezonepk.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <span class="bar-top">timezonepk.com</span>
+          <img src="images/projects/timezone.webp" alt="" width="1200" height="573" loading="lazy">
+        </a>
+      </article>
+      <article class="feat" style="--c:#2c0c1a">
+        <div class="feat-txt">
+          <span class="pill">WordPress</span>
+          <h3>Nordvayns</h3>
+          <p>Premium fragrance store with elegant product pages and a smooth cart experience.</p>
+          <a href="https://nordvayns.com/" class="btn" target="_blank" rel="noopener">Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+        <a class="shot" href="https://nordvayns.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <span class="bar-top">nordvayns.com</span>
+          <img src="images/projects/nordvayns.webp" alt="" width="1200" height="573" loading="lazy">
+        </a>
+      </article>
+      <article class="feat" style="--c:#1d2740">
+        <div class="feat-txt">
+          <span class="pill">WordPress</span>
+          <h3>Archentire</h3>
+          <p>Architecture and town-planning website with a full-screen project showcase.</p>
+          <a href="https://archentire.com/" class="btn" target="_blank" rel="noopener">Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+        <a class="shot" href="https://archentire.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <span class="bar-top">archentire.com</span>
+          <img src="images/projects/archentire.webp" alt="" width="1200" height="573" loading="lazy">
+        </a>
+      </article>
+      <article class="feat" style="--c:#2f1b45">
+        <div class="feat-txt">
+          <span class="pill">Shopify</span>
+          <h3>Rameen Naturals</h3>
+          <p>Wellness e-commerce store with a banner slider and product catalog.</p>
+          <a href="https://rameennaturals.com/" class="btn" target="_blank" rel="noopener">Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+        <a class="shot" href="https://rameennaturals.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <span class="bar-top">rameennaturals.com</span>
+          <img src="images/projects/rameen-naturals.webp" alt="" width="1200" height="573" loading="lazy">
+        </a>
+      </article>
+      <article class="feat" style="--c:#43201f">
+        <div class="feat-txt">
+          <span class="pill">WordPress</span>
+          <h3>Raaya</h3>
+          <p>Modern eCommerce website featuring elegant product layouts, smooth shopping experience and responsive design.</p>
+          <a href="https://raaya.pk/" class="btn" target="_blank" rel="noopener">Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+        <a class="shot" href="https://raaya.pk/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <span class="bar-top">raaya.pk</span>
+          <img src="images/projects/raaya.webp" alt="" width="1200" height="573" loading="lazy">
+        </a>
+      </article>
+      <article class="feat" style="--c:#0f3352">
+        <div class="feat-txt">
+          <span class="pill">Shopify</span>
+          <h3>Rameen Solar Store</h3>
+          <p>Solar products store with category pages, product details and quick checkout.</p>
+          <a href="https://rameensolarstore.com/" class="btn" target="_blank" rel="noopener">Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+        <a class="shot" href="https://rameensolarstore.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <span class="bar-top">rameensolarstore.com</span>
+          <img src="images/projects/rameensolarstore.webp" alt="" width="1200" height="573" loading="lazy">
+        </a>
+      </article>
+      <article class="feat" style="--c:#3a1214">
+        <div class="feat-txt">
+          <span class="pill">Customization</span>
+          <h3>Footsquare</h3>
+          <p>Construction management company website with a photo-led layout and project sections.</p>
+          <a href="https://footsquare.pk/" class="btn" target="_blank" rel="noopener">Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+        <a class="shot" href="https://footsquare.pk/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <span class="bar-top">footsquare.pk</span>
+          <img src="images/projects/footsquare.webp" alt="" width="1200" height="573" loading="lazy">
+        </a>
+      </article>
+    </div>
+
+    <h3 class="more-title">Browse all projects</h3>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="chip on" aria-pressed="true" data-f="all">All Projects</button>
+      <button class="chip" aria-pressed="false" data-f="wordpress">WordPress</button>
+      <button class="chip" aria-pressed="false" data-f="shopify">Shopify</button>
+      <button class="chip" aria-pressed="false" data-f="woocommerce">WooCommerce</button>
+      <button class="chip" aria-pressed="false" data-f="customization">Customization</button>
     </div>
 
     <div class="grid g3" id="projects">
 
       <!-- PROPERTY & REAL ESTATE -->
 
-        <article class="proj" data-c="wordpress">
+        <article class="proj" data-c="wordpress" data-featured>
         <a class="shot" href="https://archentire.com/" target="_blank" rel="noopener">
-          <img src="images/projects/archentire.jpg" alt="Archentire website" width="1200" height="578" loading="lazy">
+          <span class="bar-top">archentire.com</span>
+          <img src="images/projects/archentire.webp" alt="Archentire website" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
         <div class="pb">
@@ -236,15 +340,16 @@
         </div>
       </article>
 
-       <article class="proj" data-c="Wordpress">
+       <article class="proj" data-c="wordpress" data-featured>
         <a class="shot" href="https://footsquare.pk/">
-          <img src="images/projects/footsquare.png" alt="Footsquare" width="1200" height="578" loading="lazy">
+          <span class="bar-top">footsquare.pk</span>
+          <img src="images/projects/footsquare.webp" alt="Footsquare" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
         <div class="pb">
           <span class="pill">Customization</span>
           <h3>Footsquare</h3>
-          <p>Food and hospitality website with a photo-led layout and custom menu sections.</p>
+          <p>Construction management company website with a photo-led layout and project sections.</p>
           <a href="https://footsquare.pk/" class="vp">View Project <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </article>
@@ -253,6 +358,7 @@
 
       <article class="proj" data-c="wordpress">
         <a class="shot" href="https://regenteliteproperties.com/" target="_blank" rel="noopener">
+          <span class="bar-top">regenteliteproperties.com</span>
           <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fregenteliteproperties.com%2F?w=1200&h=750" alt="Regent Elite Properties" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
@@ -266,6 +372,7 @@
 
       <article class="proj" data-c="wordpress">
         <a class="shot" href="https://daralmiskproperties.com/" target="_blank" rel="noopener">
+          <span class="bar-top">daralmiskproperties.com</span>
           <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fdaralmiskproperties.com%2F?w=1200&h=750" alt="Dar Al Misk Properties" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
@@ -278,6 +385,7 @@
       </article>
       <article class="proj" data-c="wordpress">
         <a class="shot" href="https://evolveren.com/" target="_blank" rel="noopener">
+          <span class="bar-top">evolveren.com</span>
           <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fevolveren.com%2F?w=1200&h=750" alt="Evolveren" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
@@ -291,11 +399,12 @@
 
       <article class="proj" data-c="wordpress">
         <a class="shot" href="https://americanwaves.net/">
-          <img src="images/projects/americanwaves.png" alt="American Waves" width="1200" height="578" loading="lazy">
+          <span class="bar-top">americanwaves.net</span>
+          <img src="images/projects/americanwaves.webp" alt="American Waves" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
         <div class="pb">
-          <span class="pill">Wordpress</span>
+          <span class="pill">WordPress</span>
           <h3>American Waves</h3>
           <p>Online store with clear product categories and a mobile-friendly checkout.</p>
           <a href="https://americanwaves.net/" class="vp">View Project <i class="fa-solid fa-arrow-right"></i></a>
@@ -306,9 +415,10 @@
 
       <!-- E-COMMERCE WEBSITES -->
 
-      <article class="proj" data-c="shopify woocommerce">
+      <article class="proj" data-c="shopify woocommerce" data-featured>
         <a class="shot" href="https://timezonepk.com/" target="_blank" rel="noopener">
-          <img src="images/projects/timezone.png" alt="TimeZone Pakistan" width="1200" height="578" loading="lazy">
+          <span class="bar-top">timezonepk.com</span>
+          <img src="images/projects/timezone.webp" alt="TimeZone Pakistan" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
         <div class="pb">
@@ -319,9 +429,10 @@
         </div>
       </article>
 
-      <article class="proj" data-c="shopify">
+      <article class="proj" data-c="shopify" data-featured>
         <a class="shot" href="https://rameennaturals.com/" target="_blank" rel="noopener">
-          <img src="images/projects/rameen-naturals.jpg" alt="Rameen Naturals" width="1200" height="578" loading="lazy">
+          <span class="bar-top">rameennaturals.com</span>
+          <img src="images/projects/rameen-naturals.webp" alt="Rameen Naturals" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
         <div class="pb">
@@ -332,9 +443,10 @@
         </div>
       </article>
 
-      <article class="proj" data-c="shopify woocommerce">
+      <article class="proj" data-c="shopify woocommerce" data-featured>
         <a class="shot" href="https://rameensolarstore.com/" target="_blank" rel="noopener">
-          <img src="images/projects/rameensolarstore.png" alt="Rameen Solar Store" width="1200" height="578" loading="lazy">
+          <span class="bar-top">rameensolarstore.com</span>
+          <img src="images/projects/rameensolarstore.webp" alt="Rameen Solar Store" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
         <div class="pb">
@@ -345,26 +457,28 @@
         </div>
       </article>
 
-      <article class="proj" data-c="shopify woocommerce">
+      <article class="proj" data-c="shopify woocommerce" data-featured>
         <a class="shot" href="https://voltrexis.com/" target="_blank" rel="noopener">
-          <img src="images/projects/volterixs.png" alt="Voltrexis" width="1200" height="578" loading="lazy">
+          <span class="bar-top">voltrexis.com</span>
+          <img src="images/projects/volterixs.webp" alt="Voltrexis" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
         <div class="pb">
           <span class="pill">Shopify</span>
           <h3>Voltrexis</h3>
-          <p>Modern Shopify store with clean product pages and a streamlined checkout.</p>
+          <p>Modern Shopify store with clean product pages and a custom product inquiry system, allowing customers to select products and submit inquiries without an online checkout process.</p>
           <a href="https://voltrexis.com/" class="vp" target="_blank" rel="noopener">View Project <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </article>
 
-      <article class="proj" data-c="wordpress woocommerce">
+      <article class="proj" data-c="wordpress woocommerce" data-featured>
         <a class="shot" href="https://raaya.pk/" target="_blank" rel="noopener">
-          <img src="images/projects/raaya.png" alt="Raaya Website" width="1200" height="578" loading="lazy">
+          <span class="bar-top">raaya.pk</span>
+          <img src="images/projects/raaya.webp" alt="Raaya Website" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
         <div class="pb">
-          <span class="pill">WordPress </span>
+          <span class="pill">WordPress</span>
           <h3>Raaya</h3>
           <p>Modern eCommerce website featuring elegant product layouts, smooth shopping experience and responsive design.</p>
           <a href="https://raaya.pk/" class="vp" target="_blank" rel="noopener">View Project <i class="fa-solid fa-arrow-right"></i></a>
@@ -373,7 +487,8 @@
 
       <article class="proj" data-c="wordpress woocommerce">
         <a class="shot" href="https://sarahyasir.com/" target="_blank" rel="noopener">
-          <img src="images/projects/sarahyasir.png" alt="Sarah Yasir" width="1200" height="578" loading="lazy">
+          <span class="bar-top">sarahyasir.com</span>
+          <img src="images/projects/sarahyasir.webp" alt="Sarah Yasir" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
         <div class="pb">
@@ -386,24 +501,26 @@
 
       <article class="proj" data-c="wordpress woocommerce">
         <a class="shot" href="https://adduhaclothing.com/" target="_blank" rel="noopener">
-          <img src="images/projects/adduhaclothing.png" alt="Adduha Clothing" width="1200" height="578" loading="lazy">
+          <span class="bar-top">adduhaclothing.com</span>
+          <img src="images/projects/adduhaclothing.webp" alt="Adduha Clothing" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
         <div class="pb">
-          <span class="pill">WordPress </span>
+          <span class="pill">WordPress</span>
           <h3>Adduha Clothing</h3>
           <p>Luxury thobes store with a refined theme, collections and clear product pages.</p>
           <a href="https://adduhaclothing.com/" class="vp" target="_blank" rel="noopener">View Project <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </article>
 
-      <article class="proj" data-c="wordpress woocommerce">
+      <article class="proj" data-c="wordpress woocommerce" data-featured>
         <a class="shot" href="https://nordvayns.com/" target="_blank" rel="noopener">
-          <img src="images/projects/nordvayns.png" alt="Nordvayns" width="1200" height="578" loading="lazy">
+          <span class="bar-top">nordvayns.com</span>
+          <img src="images/projects/nordvayns.webp" alt="Nordvayns" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
         <div class="pb">
-          <span class="pill">WordPress </span>
+          <span class="pill">WordPress</span>
           <h3>Nordvayns</h3>
           <p>Premium fragrance store with elegant product pages and a smooth cart experience.</p>
           <a href="https://nordvayns.com/" class="vp" target="_blank" rel="noopener">View Project <i class="fa-solid fa-arrow-right"></i></a>
@@ -412,16 +529,17 @@
 
       
 
-      <article class="proj" data-c=" shopify woocommerce">
+      <article class="proj" data-c="shopify woocommerce">
         <a class="shot" href="#contact">
-          <img src="images/projects/trendy-jacket.jpg" alt="Trendy Jacket" width="1200" height="578" loading="lazy">
+          <span class="bar-top">Trendy Jacket</span>
+          <img src="images/projects/trendy-jacket.webp" alt="Trendy Jacket" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
         <div class="pb">
-          <span class="pill">shopify</span>
+          <span class="pill">Shopify</span>
           <h3>Trendy Jacket</h3>
           <p>Fashion store with sale banners, mega-menu navigation and fast checkout.</p>
-          <a href="#contact" class="vp">View Project <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#contact" class="vp">Ask About This Project <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </article>
 
@@ -436,6 +554,7 @@
 
       <article class="proj" data-c="wordpress">
         <a class="shot" href="https://charityright.pk/" target="_blank" rel="noopener">
+          <span class="bar-top">charityright.pk</span>
           <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fcharityright.pk%2F?w=1200&h=750" alt="Charity Right" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
@@ -449,7 +568,8 @@
 
       <article class="proj" data-c="wordpress">
         <a class="shot" href="https://rahatkada.org/" target="_blank" rel="noopener">
-          <img src="images/projects/rahatkada.png" alt="Rahat Kada" width="1200" height="578" loading="lazy">
+          <span class="bar-top">rahatkada.org</span>
+          <img src="images/projects/rahatkada.webp" alt="Rahat Kada" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
         <div class="pb">
@@ -462,7 +582,8 @@
 
       <article class="proj" data-c="wordpress">
         <a class="shot" href="https://taqseemfoundation.com/" target="_blank" rel="noopener">
-          <img src="images/projects/taqseemfoundation.png" alt="Taqseem Foundation" width="1200" height="578" loading="lazy">
+          <span class="bar-top">taqseemfoundation.com</span>
+          <img src="images/projects/taqseemfoundation.webp" alt="Taqseem Foundation" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
         <div class="pb">
@@ -475,6 +596,7 @@
 
       <article class="proj" data-c="wordpress">
         <a class="shot" href="https://rphf.ca/" target="_blank" rel="noopener">
+          <span class="bar-top">rphf.ca</span>
           <img src="images/projects/rphf.webp" alt="RPHF website" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
@@ -491,20 +613,22 @@
 
        <article class="proj" data-c="wordpress">
         <a class="shot" href="#contact">
+          <span class="bar-top">Securbe</span>
           <img src="images/projects/securbe.webp" alt="Securbe" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
         <div class="pb">
-          <span class="pill">Wordpress</span>
+          <span class="pill">WordPress</span>
           <h3>Securbe</h3>
           <p>Colorful store with custom product sections and clean collection pages.</p>
-          <a href="#contact" class="vp">View Project <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#contact" class="vp">Ask About This Project <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </article>
 
       <article class="proj" data-c="wordpress">
         <a class="shot" href="https://magnusdistribution.pk/" target="_blank" rel="noopener">
-          <img src="images/projects/magnus.png" alt="Magnus Distribution Website" width="1200" height="578" loading="lazy">
+          <span class="bar-top">magnusdistribution.pk</span>
+          <img src="images/projects/magnus.webp" alt="Magnus Distribution Website" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
         <div class="pb">
@@ -518,7 +642,8 @@
 
       <article class="proj" data-c="wordpress">
         <a class="shot" href="https://analytixaccountancy.co.uk/" target="_blank" rel="noopener">
-          <img src="images/projects/analytix.png" alt="Analytix Accountancy" width="1200" height="578" loading="lazy">
+          <span class="bar-top">analytixaccountancy.co.uk</span>
+          <img src="images/projects/analytix.webp" alt="Analytix Accountancy" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
         <div class="pb">
@@ -529,37 +654,40 @@
         </div>
       </article>
 
-     <article class="proj" data-c=" wordpress customization">
+     <article class="proj" data-c="wordpress customization">
         <a class="shot" href="#contact">
-          <img src="images/projects/thenexushr.png" alt="The Nexus HR" width="1200" height="578" loading="lazy">
+          <span class="bar-top">The Nexus HR</span>
+          <img src="images/projects/thenexushr.webp" alt="The Nexus HR" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
         <div class="pb">
           <span class="pill">WordPress</span>
           <h3>The Nexus HR</h3>
           <p>HR consultancy website with customized service pages and enquiry forms.</p>
-          <a href="#contact" class="vp">View Project <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#contact" class="vp">Ask About This Project <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </article>
 
 
       <!-- OTHER WEBSITES -->
-      <article class="proj" data-c="wordPress">
+      <article class="proj" data-c="wordpress">
         <a class="shot" href="#contact">
-          <img src="images/projects/bullseye.png" alt="Bullseye" width="1200" height="578" loading="lazy">
+          <span class="bar-top">Bullseye</span>
+          <img src="images/projects/bullseye.webp" alt="Bullseye" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
         <div class="pb">
-          <span class="pill">wordPress</span>
+          <span class="pill">WordPress</span>
           <h3>Bullseye</h3>
           <p>Marketing agency site with custom-built sections and animated layouts.</p>
-          <a href="#contact" class="vp">View Project <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#contact" class="vp">Ask About This Project <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </article>
     
 
       <article class="proj" data-c="wordpress">
         <a class="shot" href="https://antiquecars.com.pk/" target="_blank" rel="noopener">
+          <span class="bar-top">antiquecars.com.pk</span>
           <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fantiquecars.com.pk%2F?w=1200&h=750" alt="Antique Cars" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
@@ -573,7 +701,8 @@
 
       <!-- <article class="proj" data-c="customization">
         <a class="shot" href="https://bookpublishings.com/" target="_blank" rel="noopener">
-          <img src="images/projects/book-publishings.jpg" alt="Book Publishings" width="1200" height="578" loading="lazy">
+          <span class="bar-top">bookpublishings.com</span>
+          <img src="images/projects/book-publishings.webp" alt="Book Publishings" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
         <div class="pb">
@@ -586,7 +715,8 @@
 
       <article class="proj" data-c="customization">
         <a class="shot" href="https://livebits.pk/" target="_blank" rel="noopener">
-          <img src="images/projects/livebits.png" alt="LiveBits" width="1200" height="578" loading="lazy">
+          <span class="bar-top">livebits.pk</span>
+          <img src="images/projects/livebits.webp" alt="LiveBits" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
         <div class="pb">
@@ -599,7 +729,8 @@
 
       <!-- <article class="proj" data-c="customization">
         <a class="shot" href="https://thepulphousepublishing.com/" target="_blank" rel="noopener">
-          <img src="images/projects/pulp-house.jpg" alt="The Pulp House Publishing" width="1200" height="578" loading="lazy">
+          <span class="bar-top">thepulphousepublishing.com</span>
+          <img src="images/projects/pulp-house.webp" alt="The Pulp House Publishing" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
         <div class="pb">
@@ -611,26 +742,24 @@
       </article> -->
 
 
-      <article class="proj" data-c="Wordpress">
+      <article class="proj" data-c="wordpress">
         <a class="shot" href="#contact">
+          <span class="bar-top">Radiant</span>
           <img src="images/projects/radiant.webp" alt="Radiant" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
         <div class="pb">
-          <span class="pill">Wordpress</span>
+          <span class="pill">WordPress</span>
           <h3>Radiant</h3>
           <p>Beauty and lifestyle site with a brand-matched design and custom components.</p>
-          <a href="#contact" class="vp">View Project <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#contact" class="vp">Ask About This Project <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </article>
 
     </div>
+    <div class="more"><button class="btn" id="more" hidden>Show More Projects</button></div>
   </div>
 </section>
-
-
-
-
 
 <section id="process" class="sec dark">
   <div class="wrap">
@@ -689,7 +818,7 @@
 <footer class="foot">
   <div class="wrap fgrid">
     <div><a href="#home" class="logo"><i class="mark">I</i>imran<span>.dev</span></a><p>Freelance WordPress &amp; Shopify developer building fast, responsive websites for brands worldwide.</p>
-      <div class="soc"><a href="https://linkedin.com/in/imran-ali-web-developer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a><a href="https://github.com/yourname" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <div class="soc"><a href="https://linkedin.com/in/imran-ali-web-developer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a><a href="https://github.com/Imran627" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
       <a href="https://wa.me/923043238381" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></div></div>
     <div><h4>Quick Links</h4><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
     <div><h4>Services</h4><a href="#services">WordPress Development</a><a href="#services">Shopify Development</a><a href="#services">Theme &amp; Plugin Customization</a><a href="#services">Figma / PSD Conversion</a></div>

@@ -26,19 +26,114 @@
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   top.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
 
-  // Scroll reveal + skill bars
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
-  $$('.reveal, .skill').forEach(el => io.observe(el));
+  // ---------- Motion ----------
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const EASE = 'cubic-bezier(.2,.8,.2,1)';
 
-  // Project filters
-  $$('.chip').forEach(chip => chip.addEventListener('click', () => {
-    $$('.chip').forEach(c => c.classList.remove('on')); chip.classList.add('on');
-    const f = chip.dataset.f;
-    $$('.proj').forEach(p => p.classList.toggle('hide', f !== 'all' && !p.dataset.c.split(' ').includes(f)));
-  }));
+  // Count a number up, keeping its suffix ("50+")
+  const countUp = el => {
+    const end = parseInt(el.textContent, 10), suffix = el.textContent.replace(/^\d+/, ''), t0 = performance.now();
+    const tick = t => {
+      const p = Math.min(Math.max((t - t0) / 1400, 0), 1);
+      el.textContent = Math.round(end * (1 - (1 - p) ** 3)) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
 
-  // Fallback if a remote image fails to load
+  const enter = (el, delay = 0) => {
+    el.classList.remove('wait'); el.classList.add('in');
+    if (calm) return;
+    el.animate([{ opacity: 0, transform: 'translateY(36px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay, easing: EASE, fill: 'backwards' });
+    if (el.matches('h2')) $$('.hl', el).forEach(h => h.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 -5% 0 0)' }], { duration: 650, delay: 250, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'backwards' }));
+    $$('.stat b', el.parentNode).filter(b => el.contains(b)).forEach(countUp);
+  };
+
+  // Reveal on scroll; items that arrive together come in one after another
+  const io = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, i) => {
+    io.unobserve(e.target);
+    if (e.target.classList.contains('wait')) enter(e.target, i * 80);
+  }), { threshold: .12 });
+  $$('.reveal, .sec h2, .about-grid p, .stat, .steps li, .proj, .cinfo li, .form').forEach(el => { el.classList.add('wait'); io.observe(el); });
+
+  // Scroll progress + featured cards shrinking as the next one slides over
+  const prog = $('#prog'), feats = $$('.feat');
+  feats.forEach((f, i) => f.style.setProperty('--i', i));
+  let queued = false;
+  const paint = () => {
+    queued = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
+    if (calm) return;
+    const stacking = getComputedStyle(feats[0]).position === 'sticky';
+    const tops = feats.map(f => f.getBoundingClientRect().top);
+    feats.forEach((f, i) => {
+      const next = tops[i + 1];
+      const cover = stacking && next !== undefined ? Math.min(Math.max(1 - (next - tops[i]) / f.offsetHeight, 0), 1) : 0;
+      f.style.transform = cover ? `scale(${1 - cover * .06})` : '';
+    });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+  addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue); paint();
+
+  if (mouse && !calm) {
+    // Hero icons drift with the pointer
+    const hero = $('.hero'), floats = $$('.float');
+    hero.addEventListener('pointermove', e => {
+      const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+      floats.forEach((f, i) => { const d = 18 + i * 9; f.style.translate = `${-x * d}px ${-y * d}px`; });
+    });
+    hero.addEventListener('pointerleave', () => floats.forEach(f => { f.style.translate = ''; }));
+
+    // Project cards tilt towards the pointer
+    $$('.proj').forEach(p => p.addEventListener('pointermove', e => {
+      const r = p.getBoundingClientRect();
+      p.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 7 + 'deg');
+      p.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 7 + 'deg');
+    }));
+  }
+
+  // ---------- Project filters ----------
+  const FIRST = 9; // cards shown under "All Projects" before "Show More"
+  const cards = $$('.proj'), chips = $$('.chip'), more = $('#more');
+  let filter = 'all', expanded = false;
+  const matches = (p, f) => f === 'all' || p.dataset.c.split(' ').includes(f);
+  const layout = animate => {
+    const before = new Map(cards.filter(p => !p.classList.contains('hide')).map(p => [p, p.getBoundingClientRect()]));
+    // Featured projects already appear above, so "All" skips them; the other filters include them
+    const list = cards.filter(p => matches(p, filter) && !(filter === 'all' && 'featured' in p.dataset));
+    const show = new Set(filter === 'all' && !expanded ? list.slice(0, FIRST) : list);
+    cards.forEach(p => p.classList.toggle('hide', !show.has(p)));
+    more.hidden = show.size === list.length;
+    if (!animate) return;
+    let n = 0;
+    show.forEach(p => {
+      const old = before.get(p);
+      if (!old) return enter(p, Math.min(n++, 8) * 50);
+      if (calm || p.classList.contains('wait')) return;
+      const now = p.getBoundingClientRect(), dx = old.left - now.left, dy = old.top - now.top;
+      if (dx || dy) p.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 500, easing: EASE });
+    });
+    queue();
+  };
+  chips.forEach(chip => {
+    const count = document.createElement('sup');
+    count.textContent = cards.filter(p => matches(p, chip.dataset.f)).length;
+    chip.append(count);
+    chip.addEventListener('click', () => {
+      chips.forEach(c => { c.classList.toggle('on', c === chip); c.setAttribute('aria-pressed', c === chip); });
+      filter = chip.dataset.f; layout(true);
+    });
+  });
+  more.addEventListener('click', () => { expanded = true; layout(true); });
+  layout(false);
+
+  // Fallback if an image fails to load: project shots show the project name instead
   $$('img').forEach(img => img.addEventListener('error', () => {
+    const shot = img.closest('.shot');
+    if (shot) { shot.dataset.name = img.alt; shot.classList.add('noimg'); return; }
+    if (img.matches('.skill-icon')) { img.outerHTML = '<i class="fa-solid fa-code"></i>'; return; }
     img.removeAttribute('src'); img.style.background = 'linear-gradient(135deg,#1f4bff,#000)';
   }));
 
