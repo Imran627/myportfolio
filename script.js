@@ -55,7 +55,7 @@
     io.unobserve(e.target);
     if (e.target.classList.contains('wait')) enter(e.target, i * 80);
   }), { threshold: .12 });
-  $$('.reveal, .sec h2, .about-grid p, .stat, .steps li, .proj, .cinfo li, .form').forEach(el => { el.classList.add('wait'); io.observe(el); });
+  $$('.reveal, .sec h2, .about-grid p, .stat, .eyebrow, .intro, .flow li, .proj, .checks li, .qform').forEach(el => { el.classList.add('wait'); io.observe(el); });
 
   // Soft background shapes, moved in paint()
   $$('.tint').forEach(s => s.insertAdjacentHTML('afterbegin', '<i class="orb a"></i><i class="orb b"></i>'));
@@ -201,7 +201,6 @@
   $$('img').forEach(img => img.addEventListener('error', () => {
     const shot = img.closest('.shot');
     if (shot) { shot.dataset.name = img.alt; shot.classList.add('noimg'); return; }
-    if (img.matches('.skill-icon')) { img.outerHTML = '<i class="fa-solid fa-code"></i>'; return; }
     img.removeAttribute('src'); img.style.background = 'linear-gradient(135deg,#1f4bff,#000)';
   }));
 
@@ -210,7 +209,7 @@
   const rules = {
     name: v => v.trim().length > 1 || 'Enter your name.',
     email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || 'Enter a valid email address.',
-    subject: v => v.trim().length > 2 || 'Enter a subject.',
+    phone: v => !v.trim() || /^[+\d][\d\s()-]{6,}$/.test(v.trim()) || 'Enter a valid phone number.',
     message: v => v.trim().length > 9 || 'Write at least 10 characters.'
   };
   form.addEventListener('submit', e => {
@@ -233,8 +232,9 @@
       body: JSON.stringify({
         access_key: ACCESS_KEY,
         from_name: 'Portfolio Website',
-        subject: 'New enquiry: ' + form.elements.subject.value,
+        subject: 'New enquiry from ' + form.elements.name.value,
         name: form.elements.name.value, email: form.elements.email.value,
+        phone: form.elements.phone.value || 'Not given',
         message: form.elements.message.value
       })
     })
