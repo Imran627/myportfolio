@@ -55,7 +55,7 @@
     io.unobserve(e.target);
     if (e.target.classList.contains('wait')) enter(e.target, i * 80);
   }), { threshold: .12 });
-  $$('.reveal, .sec h2, .about-grid p, .stat, .eyebrow, .intro, .flow li, .proj, .checks li, .qform').forEach(el => { el.classList.add('wait'); io.observe(el); });
+  $$('.reveal, .sec h2, .ab-txt > p, .stat, .eyebrow, .intro, .flow li, .proj, .checks li, .qform').forEach(el => { el.classList.add('wait'); io.observe(el); });
 
   // Soft background shapes, moved in paint()
   $$('.tint').forEach(s => s.insertAdjacentHTML('afterbegin', '<i class="orb a"></i><i class="orb b"></i>'));
@@ -182,6 +182,12 @@
     });
     queue();
   };
+  // Service cards open the project list on their own filter
+  $$('[data-work]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    chips.find(c => c.dataset.f === a.dataset.work).click();
+    requestAnimationFrame(() => $('#browse').scrollIntoView());
+  }));
   chips.forEach(chip => {
     const count = document.createElement('sup');
     count.textContent = cards.filter(p => matches(p, chip.dataset.f)).length;

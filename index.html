@@ -113,34 +113,48 @@
 </div></div>
 
 <section id="about" class="sec tint">
-  <div class="wrap about-grid">
-    <div>
+  <div class="wrap about">
+    <div class="ab-txt">
       <span class="eyebrow"><i class="dot"></i>Who I Am</span>
       <h2>About <span class="hl">Me</span></h2>
-      <p>I'm a passionate WordPress and Shopify Developer with 4 Years of Experience in building, customizing and optimizing websites for businesses and brands.</p>
+      <p class="ab-lead">I'm a passionate WordPress and Shopify Developer with 4 Years of Experience in building, customizing and optimizing websites for businesses and brands.</p>
       <p>I specialize in WordPress theme and plugin customization, Shopify store development, Elementor website design, WooCommerce functionality, and converting Figma and PSD designs into pixel-perfect, fully responsive websites.</p>
       <p>My goal is to deliver clean, user-friendly and high-performing websites that match business requirements and provide an excellent user experience.</p>
-      <a href="#contact" class="btn">Work With Me</a>
+      <div class="cta"><a href="#contact" class="btn">Work With Me</a><a href="#work" class="ab-link">See my work <i class="fa-solid fa-arrow-right"></i></a></div>
+    </div>
+    <div class="ed reveal" aria-hidden="true">
+      <div class="ed-top"><i></i><i></i><i></i><span>about-me.js</span></div>
+      <div class="ed-code">
+        <p style="--n:0"><u>const</u> imran = {</p>
+        <p style="--n:1">&emsp;<em>role</em>: <q>WordPress &amp; Shopify Developer</q>,</p>
+        <p style="--n:2">&emsp;<em>experience</em>: <q>4+ years</q>,</p>
+        <p style="--n:3">&emsp;<em>projects</em>: <q>50+ completed</q>,</p>
+        <p style="--n:4">&emsp;<em>builds</em>: [<q>Themes</q>, <q>Plugins</q>, <q>Stores</q>],</p>
+        <p style="--n:5">&emsp;<em>converts</em>: [<q>Figma</q>, <q>PSD</q>],</p>
+        <p style="--n:6">&emsp;<em>available</em>: <u>true</u></p>
+        <p style="--n:7">};</p>
+      </div>
+      <div class="ed-foot"><span><i class="dot"></i>Available for Projects</span><span>JavaScript</span></div>
     </div>
     <div class="stats">
-      <div class="stat blk"><b>4+</b><p>Years of Experience</p></div>
-      <div class="stat blk"><b>50+</b><p>Projects Completed</p></div>
+      <div class="stat s-acc"><b>4+</b><p>Years of Experience</p></div>
+      <div class="stat s-ink"><b>50+</b><p>Projects Completed</p></div>
       <div class="stat"><i class="fa-solid fa-medal"></i><p>WordPress &amp; Shopify Specialist</p></div>
       <div class="stat"><i class="fa-solid fa-wand-magic-sparkles"></i><p>Custom Website Solutions</p></div>
     </div>
   </div>
 </section>
 
-<section id="services" class="sec dark">
+<section id="services" class="sec">
   <div class="wrap">
     <div class="mid"><span class="eyebrow"><i class="dot"></i>What I Do</span><h2>My <span class="hl">Services</span></h2><p class="intro">WordPress and Shopify work, from a new build to a single custom feature.</p></div>
-    <div class="cells">
-      <article class="cell reveal"><i class="fa-brands fa-wordpress"></i><h3>WordPress Website Development</h3><p>Business, Portfolio and Corporate Websites, plus Landing Pages.</p></article>
-      <article class="cell reveal"><i class="fa-brands fa-shopify"></i><h3>Shopify Store Development</h3><p>Store setup, custom design, product &amp; collection customization, Dawn theme work.</p></article>
-      <article class="cell reveal"><i class="fa-solid fa-palette"></i><h3>Theme Customization</h3><p>WordPress and Shopify theme customization, custom layouts and responsive design.</p></article>
-      <article class="cell reveal"><i class="fa-solid fa-puzzle-piece"></i><h3>Plugin Customization</h3><p>Plugin customization, WooCommerce functionality, custom features and integrations.</p></article>
-      <article class="cell reveal"><i class="fa-brands fa-figma"></i><h3>Figma to WordPress / Shopify</h3><p>Figma to HTML, WordPress and Shopify with pixel-perfect conversion.</p></article>
-      <article class="cell reveal"><i class="fa-solid fa-layer-group"></i><h3>PSD to WordPress / Shopify</h3><p>PSD to HTML, WordPress and Shopify as responsive websites.</p></article>
+    <div class="svs">
+      <article class="sv sv-ink reveal"><i class="fa-brands fa-wordpress"></i><h3>WordPress Website Development</h3><p>Business, Portfolio and Corporate Websites, plus Landing Pages.</p><a href="#browse" data-work="wordpress">See projects <i class="fa-solid fa-arrow-right"></i></a></article>
+      <article class="sv sv-acc reveal"><i class="fa-brands fa-shopify"></i><h3>Shopify Store Development</h3><p>Store setup, custom design, product &amp; collection customization, Dawn theme work.</p><a href="#browse" data-work="shopify">See projects <i class="fa-solid fa-arrow-right"></i></a></article>
+      <article class="sv sv-ink reveal"><i class="fa-solid fa-palette"></i><h3>Theme Customization</h3><p>WordPress and Shopify theme customization, custom layouts and responsive design.</p><a href="#browse" data-work="customization">See projects <i class="fa-solid fa-arrow-right"></i></a></article>
+      <article class="sv reveal"><i class="fa-solid fa-puzzle-piece"></i><h3>Plugin Customization</h3><p>Plugin customization, WooCommerce functionality, custom features and integrations.</p><a href="#browse" data-work="woocommerce">See projects <i class="fa-solid fa-arrow-right"></i></a></article>
+      <article class="sv sv-ink reveal"><i class="fa-brands fa-figma"></i><h3>Figma to WordPress / Shopify</h3><p>Figma to HTML, WordPress and Shopify with pixel-perfect conversion.</p><a href="#browse" data-work="all">See projects <i class="fa-solid fa-arrow-right"></i></a></article>
+      <article class="sv reveal"><i class="fa-solid fa-layer-group"></i><h3>PSD to WordPress / Shopify</h3><p>PSD to HTML, WordPress and Shopify as responsive websites.</p><a href="#browse" data-work="all">See projects <i class="fa-solid fa-arrow-right"></i></a></article>
     </div>
     <div class="more"><a href="#contact" class="btn">Hire Me</a></div>
   </div>
@@ -250,7 +264,7 @@
       </article>
     </div>
 
-    <h3 class="more-title">Browse all projects</h3>
+    <h3 class="more-title" id="browse">Browse all projects</h3>
     <div class="filters" role="group" aria-label="Filter projects">
       <button class="chip on" aria-pressed="true" data-f="all">All Projects</button>
       <button class="chip" aria-pressed="false" data-f="wordpress">WordPress</button>
