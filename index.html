@@ -13,9 +13,48 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+  // Loader: shown on page load, removed by timer (skipped for visitors who prefer reduced motion)
+  (d => {
+    d.classList.add('js');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    d.classList.add('loading');
+    addEventListener('DOMContentLoaded', () => setTimeout(() => d.classList.remove('loading'), 4150));
+  })(document.documentElement);
+</script>
 </head>
 <body>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-logo"><i class="mark">I</i>imran<span>.dev</span></div>
+  <div class="ld-title">
+    <span class="ld-line"><b style="--n:0;--r:7">N</b><b style="--n:1;--r:6">E</b><b style="--n:2;--r:5">E</b><b style="--n:3;--r:4">D</b>&nbsp;<b style="--n:5;--r:2">A</b></span>
+    <span class="ld-line"><b style="--n:0;--r:7">W</b><b style="--n:1;--r:6">E</b><b style="--n:2;--r:5">B</b><b style="--n:3;--r:4">S</b><b style="--n:4;--r:3">I</b><b style="--n:5;--r:2">T</b><b style="--n:6;--r:1">E</b><b style="--n:7;--r:0">?</b></span>
+    <div class="ld-next ld-two">
+      <span class="ld-line"><b>N</b><b>E</b><b>E</b><b>D</b>&nbsp;<b>A</b></span>
+      <span class="ld-line"><b>S</b><b>T</b><b>O</b><b>R</b><b>E</b><b>?</b></span>
+    </div>
+    <div class="ld-next ld-three">
+      <span class="ld-line"><b>L</b><b>E</b><b>T</b><b>'</b><b>S</b></span>
+      <span class="ld-line"><b>B</b><b>U</b><b>I</b><b>L</b><b>D</b>&nbsp;<b>I</b><b>T</b><b>!</b></span>
+    </div>
+    <div class="ld-swing"><div class="ld-tile">I</div></div>
+  </div>
+</div>
+<script>
+  // Time each letter's change to the moment the swinging tile passes it (matches @keyframes ld-swing)
+  (() => {
+    const title = document.querySelector('.ld-title'), vh = innerHeight / 100, em = parseFloat(getComputedStyle(title).fontSize);
+    const pivot = title.offsetWidth + .7 * em - 33.7 * vh;
+    title.querySelectorAll('b').forEach(b => {
+      const s = Math.min(Math.max((pivot - b.offsetLeft - b.offsetWidth / 2) / (90 * vh), -1), 1);
+      const angle = Math.asin(s) * 180 / Math.PI;
+      const left = 1400 + 900 * Math.sqrt(Math.max((angle + 40) / 135, 0)); // sweep from -40deg to 95deg
+      const right = 2600 + 1000 * Math.sqrt((95 - angle) / 190);            // sweep back from 95deg to -95deg
+      b.style.setProperty('--d', Math.round(left) + 'ms');
+      b.style.setProperty('--e', Math.round(right) + 'ms');
+    });
+  })();
+</script>
 <div class="topbar"><div class="wrap">
   <span>We Build Websites That Help Your Business Grow</span>
   <span><a href="https://wa.me/923043238381"><i class="fa-solid fa-phone"></i> +923043238381</a><a href="mailto:imranalicoder@gmail.com"><i class="fa-solid fa-envelope"></i> imranalicoder@gmail.com</a></span>
@@ -33,8 +72,20 @@
   <i class="prog" id="prog" aria-hidden="true"></i>
 </header>
 
+<div class="side" id="side" aria-hidden="true"><b>I</b><span></span></div>
+
 <main>
 <section id="home" class="hero">
+  <div class="scene" aria-hidden="true">
+    <i class="sun"></i>
+    <svg class="cloud c1" viewBox="0 0 120 50"><path d="M18 46a15 15 0 0 1-2-30 24 24 0 0 1 44-6 19 19 0 0 1 32 9 14 14 0 0 1 10 27z"/></svg>
+    <svg class="cloud c2" viewBox="0 0 120 50"><path d="M18 46a15 15 0 0 1-2-30 24 24 0 0 1 44-6 19 19 0 0 1 32 9 14 14 0 0 1 10 27z"/></svg>
+    <svg class="cloud c3" viewBox="0 0 120 50"><path d="M18 46a15 15 0 0 1-2-30 24 24 0 0 1 44-6 19 19 0 0 1 32 9 14 14 0 0 1 10 27z"/></svg>
+    <svg class="bird b1" viewBox="0 0 40 16"><path d="M2 12Q11 0 20 11Q29 0 38 12"/></svg>
+    <svg class="bird b2" viewBox="0 0 40 16"><path d="M2 12Q11 0 20 11Q29 0 38 12"/></svg>
+    <svg class="bird b3" viewBox="0 0 40 16"><path d="M2 12Q11 0 20 11Q29 0 38 12"/></svg>
+    <i class="sky far"></i><i class="sky"></i>
+  </div>
   <div class="wrap hero-grid">
     <div>
       <span class="tag"><i class="dot"></i>Available for Projects</span>
@@ -56,9 +107,9 @@
   </div> 
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="track">
-  <span><i class="fa-regular fa-star"></i>WordPress</span><span><i class="fa-regular fa-star"></i>Shopify</span><span><i class="fa-regular fa-star"></i>WooCommerce</span><span><i class="fa-regular fa-star"></i>Elementor</span><span><i class="fa-regular fa-star"></i>Figma to Code</span><span><i class="fa-regular fa-star"></i>PSD to Code</span><span><i class="fa-regular fa-star"></i>Plugin Development</span>
-  <span><i class="fa-regular fa-star"></i>WordPress</span><span><i class="fa-regular fa-star"></i>Shopify</span><span><i class="fa-regular fa-star"></i>WooCommerce</span><span><i class="fa-regular fa-star"></i>Elementor</span><span><i class="fa-regular fa-star"></i>Figma to Code</span><span><i class="fa-regular fa-star"></i>PSD to Code</span><span><i class="fa-regular fa-star"></i>Plugin Development</span>
+<div class="marquee" aria-hidden="true"><div class="band">
+  <div class="row"><span>WordPress</span><span>Shopify</span><span>WooCommerce</span><span>Elementor</span><span>Web Design</span><span>E-Commerce</span><span>WordPress</span><span>Shopify</span><span>WooCommerce</span><span>Elementor</span><span>Web Design</span><span>E-Commerce</span><span>WordPress</span><span>Shopify</span><span>WooCommerce</span><span>Elementor</span><span>Web Design</span><span>E-Commerce</span><span>WordPress</span><span>Shopify</span><span>WooCommerce</span><span>Elementor</span><span>Web Design</span><span>E-Commerce</span></div>
+  <div class="row line"><span>Figma to Code</span><span>PSD to Code</span><span>Custom Themes</span><span>Plugins</span><span>Responsive</span><span>API Integration</span><span>Figma to Code</span><span>PSD to Code</span><span>Custom Themes</span><span>Plugins</span><span>Responsive</span><span>API Integration</span><span>Figma to Code</span><span>PSD to Code</span><span>Custom Themes</span><span>Plugins</span><span>Responsive</span><span>API Integration</span><span>Figma to Code</span><span>PSD to Code</span><span>Custom Themes</span><span>Plugins</span><span>Responsive</span><span>API Integration</span></div>
 </div></div>
 
 <section id="services" class="sec dark">
@@ -595,8 +646,8 @@
       </article>
 
       <article class="proj" data-c="wordpress">
-        <a class="shot" href="https://rphf.ca/" target="_blank" rel="noopener">
-          <span class="bar-top">rphf.ca</span>
+        <a class="shot" href="#">
+          <span class="bar-top">RPHF</span>
           <img src="images/projects/rphf.webp" alt="RPHF website" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
@@ -604,7 +655,7 @@
           <span class="pill">WordPress</span>
           <h3>RPHF</h3>
           <p>Vibrant WordPress website with custom sections and simple content management.</p>
-          <a href="https://rphf.ca/" class="vp" target="_blank" rel="noopener">View Project <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#" class="vp">View Project <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </article>
 
@@ -612,7 +663,7 @@
       <!-- BUSINESS & CORPORATE WEBSITES -->
 
        <article class="proj" data-c="wordpress">
-        <a class="shot" href="#contact">
+        <a class="shot" href="#">
           <span class="bar-top">Securbe</span>
           <img src="images/projects/securbe.webp" alt="Securbe" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
@@ -621,7 +672,7 @@
           <span class="pill">WordPress</span>
           <h3>Securbe</h3>
           <p>Colorful store with custom product sections and clean collection pages.</p>
-          <a href="#contact" class="vp">Ask About This Project <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#" class="vp">View Project <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </article>
 
@@ -743,7 +794,7 @@
 
 
       <article class="proj" data-c="wordpress">
-        <a class="shot" href="#contact">
+        <a class="shot" href="#">
           <span class="bar-top">Radiant</span>
           <img src="images/projects/radiant.webp" alt="Radiant" width="1200" height="578" loading="lazy">
           <span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
@@ -752,7 +803,7 @@
           <span class="pill">WordPress</span>
           <h3>Radiant</h3>
           <p>Beauty and lifestyle site with a brand-matched design and custom components.</p>
-          <a href="#contact" class="vp">Ask About This Project <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#" class="vp">View Project <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </article>
 
@@ -790,6 +841,7 @@
 </section>
 
 <section id="contact" class="sec tint">
+  <div class="scene" aria-hidden="true"><i class="sky far"></i><i class="sky"></i></div>
   <div class="wrap contact-grid">
     <div>
       <h2>Have a <span class="hl">Project</span> in Mind?</h2>

@@ -57,6 +57,14 @@
   }), { threshold: .12 });
   $$('.reveal, .sec h2, .about-grid p, .stat, .steps li, .proj, .cinfo li, .form').forEach(el => { el.classList.add('wait'); io.observe(el); });
 
+  // Soft background shapes, moved in paint()
+  $$('.tint').forEach(s => s.insertAdjacentHTML('afterbegin', '<i class="orb a"></i><i class="orb b"></i>'));
+  const orbs = $$('.orb'), darks = $$('.sec.dark');
+  const band = $('.band'), rows = $$('.row'), skies = $$('.sky'), sun = $('.sun');
+  const side = $('#side'), tile = $('b', side), label = $('span', side);
+  const stops = $$('main > section[id]'), names = { why: 'Why Me' };
+  const clamp = (v, lo = 0, hi = 1) => Math.min(Math.max(v, lo), hi);
+
   // Scroll progress + featured cards shrinking as the next one slides over
   const prog = $('#prog'), feats = $$('.feat');
   feats.forEach((f, i) => f.style.setProperty('--i', i));
@@ -65,7 +73,29 @@
     queued = false;
     const max = document.documentElement.scrollHeight - innerHeight;
     prog.style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
+    // Sidebar: move the tile along the rail and name the current section
+    const y = clamp(scrollY / (max || 1)) * (side.offsetHeight - tile.offsetHeight);
+    tile.style.transform = label.style.transform = `translateY(${y}px)`;
+    const now = scrollY >= max - 2 ? stops.at(-1) : stops.filter(s => s.getBoundingClientRect().top <= innerHeight * .45).at(-1) || stops[0];
+    label.textContent = names[now.id] || now.id[0].toUpperCase() + now.id.slice(1);
     if (calm) return;
+    // Dark sections open from a rounded panel to full width
+    darks.forEach(s => {
+      const p = clamp((innerHeight - s.getBoundingClientRect().top) / (innerHeight * .75));
+      s.style.clipPath = p < 1 ? `inset(0 ${(1 - p) * (innerWidth < 720 ? 2 : 5)}% round ${(1 - p) * 60}px)` : '';
+    });
+    orbs.forEach((o, i) => {
+      const b = o.parentNode.getBoundingClientRect();
+      if (b.bottom > 0 && b.top < innerHeight) o.style.transform = `translateY(${b.top * (i % 2 ? .22 : -.3)}px)`;
+    });
+    // Skyline slides sideways (the far layer slower) and the sun sets
+    skies.forEach(s => {
+      const r = s.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const tileW = r.height * 1700 / 240;
+      s.style.transform = `translateX(${-((scrollY * (s.classList.contains('far') ? .15 : .4)) % tileW)}px)`;
+    });
+    if (scrollY < innerHeight * 1.5) sun.style.transform = `translateY(${scrollY * .22}px)`;
     const stacking = getComputedStyle(feats[0]).position === 'sticky';
     const tops = feats.map(f => f.getBoundingClientRect().top);
     feats.forEach((f, i) => {
@@ -76,6 +106,41 @@
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
   addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue); paint();
+
+  // Drag the sidebar tile, or click the rail, to scroll
+  const dragTo = e => {
+    const r = side.getBoundingClientRect(), t = tile.offsetHeight;
+    scrollTo({ top: clamp((e.clientY - r.top - t / 2) / (r.height - t)) * (document.documentElement.scrollHeight - innerHeight), behavior: 'instant' });
+  };
+  side.addEventListener('pointerdown', e => { e.preventDefault(); side.setPointerCapture(e.pointerId); side.classList.add('drag'); dragTo(e); });
+  side.addEventListener('pointermove', e => { if (side.classList.contains('drag')) dragTo(e); });
+  ['pointerup', 'pointercancel'].forEach(n => side.addEventListener(n, () => side.classList.remove('drag')));
+
+  // Click the loader to skip it
+  $('#loader').addEventListener('click', () => document.documentElement.classList.remove('loading'));
+
+  // Marquee: rows drift on their own, and scrolling pushes them along (scrolling up pushes them back)
+  if (!calm) {
+    const DRIFT = 70; // pixels per second
+    let set = [1, 1], pos = 0, push = 0, last = scrollY, then = 0, frame = 0;
+    const measure = () => { set = rows.map(r => r.scrollWidth / 4); }; // each row holds four copies of its words
+    const step = t => {
+      push += (scrollY - last) * .9; last = scrollY;
+      const move = push * .14; push -= move;
+      pos += DRIFT * Math.min(t - then, 50) / 1000 + move; then = t;
+      rows.forEach((r, i) => {
+        const x = ((pos % set[i]) + set[i]) % set[i];
+        r.style.transform = `translateX(${i ? x - set[i] : -x}px)`;
+      });
+      frame = requestAnimationFrame(step);
+    };
+    new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(frame);
+      if (e.isIntersecting) { measure(); last = scrollY; then = performance.now(); frame = requestAnimationFrame(step); }
+    }, { rootMargin: '80px' }).observe(band);
+    addEventListener('resize', measure);
+    document.fonts.ready.then(measure);
+  }
 
   if (mouse && !calm) {
     // Hero icons drift with the pointer
@@ -128,6 +193,9 @@
   });
   more.addEventListener('click', () => { expanded = true; layout(true); });
   layout(false);
+
+  // Projects without a live link use href="#": keep the page from jumping to the top
+  $$('.proj a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
 
   // Fallback if an image fails to load: project shots show the project name instead
   $$('img').forEach(img => img.addEventListener('error', () => {
