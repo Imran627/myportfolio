@@ -275,3 +275,14 @@ input,textarea{font:inherit;padding:12px 16px;border-radius:8px;border:1.5px sol
 @media(max-width:960px){.about{grid-template-columns:1fr;gap:44px}.stats{grid-template-columns:1fr 1fr}.svs{grid-template-columns:1fr 1fr}.sv:nth-child(n){top:0}.sv{min-height:280px}.svs+.more{margin-top:40px}}
 @media(max-width:600px){.svs{grid-template-columns:1fr}.sv{min-height:0;padding:26px}.sv>i{margin-bottom:20px}.ed{margin-right:8px;box-shadow:8px 8px 0 var(--acc)}.ed-code{padding:18px 14px;font-size:.8rem}.ed-code p{padding-left:30px}.stats{gap:12px}.stat{flex-direction:column;align-items:flex-start;gap:10px;padding:18px}.stat i{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){.sv:hover,.sv:hover>i{transform:none;rotate:none;scale:none}}
+
+/* ---------- Browse all projects: curved strip (positions are set in script.js) ---------- */
+.curve{--w:276px;position:relative;display:block;width:100vw;margin-inline:calc(50% - 50vw);perspective:1300px;touch-action:pan-y;cursor:grab;user-select:none}
+.curve.drag{cursor:grabbing}.curve.drag .proj{pointer-events:none}
+.curve .proj{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;width:var(--w);transition:box-shadow .3s;backface-visibility:hidden}
+.curve .proj.hide{display:none}.curve .proj:hover{box-shadow:0 0 0 3px var(--acc),0 20px 44px rgba(20,20,20,.25)}
+.curve .shot img{aspect-ratio:4/3}.curve .pb p{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:4}.curve .pb{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:18px 12px 12px}.curve .vp{margin-top:auto;padding-top:14px}
+.ctrl{display:flex;justify-content:center;gap:12px;margin-top:26px}.ctrl[hidden]{display:none}
+.ctrl button{display:grid;place-items:center;width:50px;height:50px;border:0;border-radius:50%;background:var(--ink);color:var(--acc);font-size:1rem;cursor:pointer;transition:background .2s,color .2s,scale .2s}
+.ctrl button:hover{background:var(--acc);color:var(--ink);scale:1.08}
+@media(max-width:600px){.curve{--w:262px;perspective:900px}}

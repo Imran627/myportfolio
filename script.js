@@ -55,7 +55,7 @@
     io.unobserve(e.target);
     if (e.target.classList.contains('wait')) enter(e.target, i * 80);
   }), { threshold: .12 });
-  $$('.reveal, .sec h2, .ab-txt > p, .stat, .eyebrow, .intro, .flow li, .proj, .checks li, .qform').forEach(el => { el.classList.add('wait'); io.observe(el); });
+  $$('.reveal, .sec h2, .ab-txt > p, .stat, .eyebrow, .intro, .flow li, .checks li, .qform').forEach(el => { el.classList.add('wait'); io.observe(el); });
 
   // Soft background shapes, moved in paint()
   $$('.tint').forEach(s => s.insertAdjacentHTML('afterbegin', '<i class="orb a"></i><i class="orb b"></i>'));
@@ -150,38 +150,114 @@
       floats.forEach((f, i) => { const d = 18 + i * 9; f.style.translate = `${-x * d}px ${-y * d}px`; });
     });
     hero.addEventListener('pointerleave', () => floats.forEach(f => { f.style.translate = ''; }));
-
-    // Project cards tilt towards the pointer
-    $$('.proj').forEach(p => p.addEventListener('pointermove', e => {
-      const r = p.getBoundingClientRect();
-      p.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 7 + 'deg');
-      p.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 7 + 'deg');
-    }));
   }
 
-  // ---------- Project filters ----------
-  const FIRST = 9; // cards shown under "All Projects" before "Show More"
-  const cards = $$('.proj'), chips = $$('.chip'), more = $('#more');
-  let filter = 'all', expanded = false;
+  // ---------- Projects: filters + curved strip ----------
+  // Cards stand on the inside of a cylinder: the middle is far away, the sides come towards you
+  const stage = $('#projects'), cards = $$('.proj', stage), chips = $$('.chip'), ctrl = $('#ctrl');
+  const [prevBtn, playBtn, nextBtn] = $$('button', ctrl);
+  const SPEED = 42, GAP = 16; // pixels per second, pixels between cards
+  let filter = 'all', slots = [], loop = false, fits = false, pos = 0, goal = null, dir = 1, speed = 0, fling = 0;
+  let step = 326, radius = 1500, playing = !calm, hover = false, hold = 0, drag = null, near = false, tick = 0, shown = 0;
   const matches = (p, f) => f === 'all' || p.dataset.c.split(' ').includes(f);
-  const layout = animate => {
-    const before = new Map(cards.filter(p => !p.classList.contains('hide')).map(p => [p, p.getBoundingClientRect()]));
-    // Featured projects already appear above, so "All" skips them; the other filters include them
-    const list = cards.filter(p => matches(p, filter) && !(filter === 'all' && 'featured' in p.dataset));
-    const show = new Set(filter === 'all' && !expanded ? list.slice(0, FIRST) : list);
-    cards.forEach(p => p.classList.toggle('hide', !show.has(p)));
-    more.hidden = show.size === list.length;
-    if (!animate) return;
-    let n = 0;
-    show.forEach(p => {
-      const old = before.get(p);
-      if (!old) return enter(p, Math.min(n++, 8) * 50);
-      if (calm || p.classList.contains('wait')) return;
-      const now = p.getBoundingClientRect(), dx = old.left - now.left, dy = old.top - now.top;
-      if (dx || dy) p.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 500, easing: EASE });
+  const mod = (v, n) => ((v % n) + n) % n;
+  const limit = v => loop ? v : clamp(v, 0, slots.length - 1);
+
+  const place = () => {
+    const n = slots.length;
+    slots.forEach((p, i) => {
+      let d = i - pos;
+      if (loop) d = mod(d + n / 2, n) - n / 2;
+      const a = d * step / radius, on = Math.abs(a) < .95;
+      p.style.visibility = on ? '' : 'hidden';
+      if (Math.abs(a) < 1.3) $('img', p).loading = 'eager';
+      if (on) p.style.transform = `translate(-50%,-50%) translate3d(${radius * Math.sin(a)}px,0,${radius * (1 - Math.cos(a))}px) rotateY(${-a}rad)`;
     });
-    queue();
   };
+  const build = () => {
+    $$('.copy', stage).forEach(p => p.remove());
+    const list = cards.filter(p => matches(p, filter)), vw = stage.clientWidth;
+    cards.forEach(p => { p.classList.toggle('hide', !list.includes(p)); p.style.height = ''; });
+    step = list[0].offsetWidth + GAP; radius = vw < 700 ? 800 : 1500;
+    // Few projects: show them once. Otherwise repeat the set until it fills the screen
+    loop = list.length > 3; fits = !loop && list.length * step < vw;
+    slots = [...list];
+    while (loop && slots.length * step < vw + step * 3) list.forEach(p => {
+      const copy = p.cloneNode(true);
+      copy.classList.add('copy'); copy.setAttribute('aria-hidden', 'true');
+      $$('a', copy).forEach(l => { l.tabIndex = -1; });
+      stage.append(copy); slots.push(copy);
+    });
+    const tall = Math.max(...list.map(p => p.offsetHeight)), edge = Math.min(vw / 2 / radius / 1.12, .9), depth = parseFloat(getComputedStyle(stage).perspective);
+    slots.forEach(p => { p.style.height = tall + 'px'; });
+    stage.style.height = tall * depth / (depth - radius * (1 - Math.cos(edge))) + 24 + 'px';
+    ctrl.hidden = fits;
+    pos = fits ? (list.length - 1) / 2 : limit(pos);
+    place();
+  };
+  const run = t => {
+    const dt = Math.min(t - tick, 50) / 1000; tick = t;
+    if (drag) { /* the pointer moves the strip */ }
+    else if (goal !== null) {
+      pos += (goal - pos) * Math.min(dt * 7, 1);
+      if (Math.abs(goal - pos) < .002) { pos = goal; goal = null; }
+    } else if (!fits) {
+      const want = playing && !hover && t > hold ? SPEED / step * dir : 0;
+      speed += (want - speed) * Math.min(dt * 4, 1); fling *= Math.exp(-dt * 3.5);
+      pos += (speed + fling) * dt;
+      if (!loop && (pos <= 0 || pos >= slots.length - 1)) { dir = pos <= 0 ? 1 : -1; pos = limit(pos); speed = fling = 0; }
+    }
+    if (pos !== shown) { place(); shown = pos; }
+    if (near) requestAnimationFrame(run);
+  };
+  stage.classList.remove('grid', 'g3'); stage.classList.add('curve');
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !near) { near = true; tick = performance.now(); requestAnimationFrame(run); } else near = e.isIntersecting;
+  }, { rootMargin: '200px' }).observe(stage);
+
+  const go = by => { fling = 0; goal = limit(Math.round(goal ?? pos) + by); hold = performance.now() + 3000; };
+  prevBtn.addEventListener('click', () => go(-1)); nextBtn.addEventListener('click', () => go(1));
+  const showPlay = () => {
+    playBtn.setAttribute('aria-label', playing ? 'Pause slider' : 'Play slider');
+    playBtn.firstElementChild.className = 'fa-solid fa-' + (playing ? 'pause' : 'play');
+  };
+  playBtn.addEventListener('click', () => { playing = !playing; hold = 0; showPlay(); }); showPlay();
+
+  // Hover pauses, drag or swipe moves, keyboard focus brings a card to the middle
+  if (mouse) { stage.addEventListener('pointerenter', () => { hover = true; }); stage.addEventListener('pointerleave', () => { hover = false; }); }
+  stage.addEventListener('dragstart', e => e.preventDefault());
+  let press = null, moved = false;
+  stage.addEventListener('pointerdown', e => { if (e.button || fits) return; moved = false; press = { x: e.clientX, pos, last: e.clientX, at: e.timeStamp, v: 0 }; });
+  stage.addEventListener('pointermove', e => {
+    if (!press) return;
+    const dx = e.clientX - press.x;
+    if (!drag && Math.abs(dx) > 6) { drag = press; goal = null; fling = speed = 0; moved = true; stage.setPointerCapture(e.pointerId); stage.classList.add('drag'); }
+    if (!drag) return;
+    const dt = e.timeStamp - press.at;
+    if (dt > 0) press.v = .7 * press.v + .3 * (press.last - e.clientX) / dt * 1000 / step;
+    press.last = e.clientX; press.at = e.timeStamp;
+    pos = limit(press.pos - dx / step);
+  });
+  const drop = e => {
+    if (drag) { fling = e.timeStamp - press.at < 80 ? clamp(press.v, -8, 8) : 0; hold = performance.now() + 1500; }
+    press = drag = null; stage.classList.remove('drag');
+  };
+  ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, drop));
+  stage.addEventListener('click', e => {
+    const link = e.target.closest('a');
+    // A drag is not a click, and projects without a live link (href="#") must not jump to the top
+    if (moved || (link && link.getAttribute('href') === '#')) e.preventDefault();
+    moved = false;
+  }, true);
+  stage.addEventListener('focusin', e => {
+    if (!e.target.matches(':focus-visible') || fits) return;
+    const i = slots.indexOf(e.target.closest('.proj')), n = slots.length;
+    if (i >= 0) { goal = loop ? pos + mod(i - pos + n / 2, n) - n / 2 : i; hold = performance.now() + 6000; }
+  });
+  let wide = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; build(); } });
+  document.fonts.ready.then(build);
+
   // Service cards open the project list on their own filter
   $$('[data-work]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
@@ -194,21 +270,19 @@
     chip.append(count);
     chip.addEventListener('click', () => {
       chips.forEach(c => { c.classList.toggle('on', c === chip); c.setAttribute('aria-pressed', c === chip); });
-      filter = chip.dataset.f; layout(true);
+      filter = chip.dataset.f; pos = 0; goal = null; fling = speed = 0; dir = 1; build(); queue();
+      if (!calm) stage.animate([{ opacity: 0, translate: '80px 0' }, { opacity: 1, translate: '0 0' }], { duration: 600, easing: EASE });
     });
   });
-  more.addEventListener('click', () => { expanded = true; layout(true); });
-  layout(false);
-
-  // Projects without a live link use href="#": keep the page from jumping to the top
-  $$('.proj a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+  build();
 
   // Fallback if an image fails to load: project shots show the project name instead
-  $$('img').forEach(img => img.addEventListener('error', () => {
+  addEventListener('error', ({ target: img }) => {
+    if (!(img instanceof HTMLImageElement)) return;
     const shot = img.closest('.shot');
     if (shot) { shot.dataset.name = img.alt; shot.classList.add('noimg'); return; }
     img.removeAttribute('src'); img.style.background = 'linear-gradient(135deg,#1f4bff,#000)';
-  }));
+  }, true);
 
   // Contact form validation
   const form = $('#form'), status = $('#status');
