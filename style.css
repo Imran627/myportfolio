@@ -286,3 +286,10 @@ input,textarea{font:inherit;padding:12px 16px;border-radius:8px;border:1.5px sol
 .ctrl button{display:grid;place-items:center;width:50px;height:50px;border:0;border-radius:50%;background:var(--ink);color:var(--acc);font-size:1rem;cursor:pointer;transition:background .2s,color .2s,scale .2s}
 .ctrl button:hover{background:var(--acc);color:var(--ink);scale:1.08}
 @media(max-width:600px){.curve{--w:262px;perspective:900px}}
+
+/* ---------- Hero photo: cut-out standing in the lime card, head above the frame ---------- */
+.hero-art{width:100%;padding-top:52px}
+.photo{position:relative;overflow:visible;background:linear-gradient(160deg,#e6fb8f,var(--acc) 60%)}
+.photo img{position:absolute;left:50%;bottom:0;width:92%;height:auto;margin-left:-46%;object-fit:fill;border-radius:0 0 22px 22px;animation-name:stand}
+@keyframes stand{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.namecard{bottom:-22px}.f1{top:20%}.f2{top:38%}.f3{top:3%;right:4%}.f5{top:60%}
