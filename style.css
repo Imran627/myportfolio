@@ -293,3 +293,6 @@ input,textarea{font:inherit;padding:12px 16px;border-radius:8px;border:1.5px sol
 .photo img{position:absolute;left:50%;bottom:0;width:92%;height:auto;margin-left:-46%;object-fit:fill;border-radius:0 0 22px 22px;animation-name:stand}
 @keyframes stand{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 .namecard{bottom:-22px}.f1{top:20%}.f2{top:38%}.f3{top:3%;right:4%}.f5{top:60%}
+
+/* Email link in the top bar reads as a link */
+.topbar a:hover,.topbar a:focus-visible{text-decoration:underline;text-underline-offset:3px}
