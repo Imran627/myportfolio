@@ -60,7 +60,7 @@
   // Soft background shapes, moved in paint()
   $$('.tint').forEach(s => s.insertAdjacentHTML('afterbegin', '<i class="orb a"></i><i class="orb b"></i>'));
   const orbs = $$('.orb'), darks = $$('.sec.dark');
-  const band = $('.band'), rows = $$('.row'), skies = $$('.sky'), sun = $('.sun');
+  const band = $('.band'), rows = $$('.row');
   const side = $('#side'), tile = $('b', side), label = $('span', side);
   const stops = $$('main > section[id]'), names = { why: 'Why Me' };
   const clamp = (v, lo = 0, hi = 1) => Math.min(Math.max(v, lo), hi);
@@ -88,14 +88,6 @@
       const b = o.parentNode.getBoundingClientRect();
       if (b.bottom > 0 && b.top < innerHeight) o.style.transform = `translateY(${b.top * (i % 2 ? .22 : -.3)}px)`;
     });
-    // Skyline slides sideways (the far layer slower) and the sun sets
-    skies.forEach(s => {
-      const r = s.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) return;
-      const tileW = r.height * 1700 / 240;
-      s.style.transform = `translateX(${-((scrollY * (s.classList.contains('far') ? .15 : .4)) % tileW)}px)`;
-    });
-    if (scrollY < innerHeight * 1.5) sun.style.transform = `translateY(${scrollY * .22}px)`;
     const stacking = getComputedStyle(feats[0]).position === 'sticky';
     const tops = feats.map(f => f.getBoundingClientRect().top);
     feats.forEach((f, i) => {

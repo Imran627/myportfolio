@@ -145,24 +145,13 @@ input,textarea{font:inherit;padding:12px 16px;border-radius:8px;border:1.5px sol
 .orb.b{width:620px;height:620px;background:radial-gradient(circle,rgba(160,215,60,.32),rgba(160,215,60,0) 68%)}
 .orb.a{right:-120px;top:4%}.orb.b{left:-220px;bottom:0}
 
-/* ---------- Skyline scene (hero + contact) ---------- */
-.hero{--sky:min(13vw,170px);padding:30px 0 calc(var(--sky) + 24px);background:linear-gradient(180deg,#fbfbf9 20%,#e2f59c)}
-#contact{--sky:min(13vw,170px);padding-bottom:calc(var(--sky) + 64px);background:linear-gradient(180deg,var(--tint) 30%,#dcf28a)}
+/* ---------- Hero + contact backgrounds ---------- */
+.hero{padding:30px 0 84px;background:linear-gradient(180deg,#fbfbf9 20%,#e2f59c)}
+#contact{padding-bottom:110px;background:linear-gradient(180deg,var(--tint) 30%,#dcf28a)}
 .hero:before,.tint:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(22,22,26,.055) 1px,transparent 1px) 0 0/100% 40px,linear-gradient(90deg,rgba(22,22,26,.055) 1px,transparent 1px) 0 0/40px 100%}
-.scene{position:absolute;inset:0;pointer-events:none}
-.sky{position:absolute;left:0;bottom:0;height:var(--sky);width:calc(100% + var(--sky)*7.0834);background:url(images/skyline.svg) 0 100%/calc(var(--sky)*7.0834) 100% repeat-x;will-change:transform}
-.sky.far{--h:calc(var(--sky)*.8);height:var(--h);width:calc(100% + var(--h)*7.0834);background-image:url(images/skyline-far.svg);background-size:calc(var(--h)*7.0834) 100%}
-.sun{position:absolute;left:50%;bottom:calc(var(--sky)*.25);width:min(15vw,190px);aspect-ratio:1;margin-left:calc(min(15vw,190px)*-.62);border-radius:50%;background:var(--acc);box-shadow:0 0 0 min(1.6vw,20px) rgba(212,245,74,.42)}
-.cloud{position:absolute;width:110px;fill:#fff;filter:drop-shadow(0 3px 2px rgba(22,22,26,.13));animation:drift 46s linear infinite}
-.c1{top:9%;animation-delay:-8s}.c2{top:26%;width:74px;animation-duration:62s;animation-delay:-40s}.c3{top:4%;width:90px;animation-duration:54s;animation-delay:-34s}
-@keyframes drift{0%{left:46%;opacity:0}12%,90%{opacity:1}100%{left:100%;opacity:1}}
-.bird{position:absolute;width:26px;fill:none;stroke:#4a4950;stroke-width:3;stroke-linecap:round;animation:fly 7s ease-in-out infinite alternate}
-.bird path{transform-origin:50% 70%;animation:flap .9s ease-in-out infinite alternate}
-.b1{left:53%;top:8%}.b2{left:57%;top:14%;width:18px;animation-delay:-3s}.b3{left:49%;top:17%;width:14px;animation-delay:-5s}
-@keyframes fly{to{transform:translate(46px,-14px)}}@keyframes flap{to{transform:scaleY(.45)}}
 .hero h1{font-size:clamp(2.3rem,3.9vw,3.3rem);margin:18px 0 16px}.hero .cta{margin-top:24px}.hero-art{max-width:380px}
 .foot{border-top:0;padding-top:48px;position:relative;margin-top:-2px}
-@media(max-width:960px){.hero,#contact{--sky:max(13vw,104px)}.hero{padding-bottom:calc(var(--sky) + 40px)}.sun{left:auto;right:8%;margin:0;width:110px}.hero-art{max-width:360px}.b1{left:70%}.b2{left:82%}.b3{left:62%}}
+@media(max-width:960px){.hero{padding-bottom:76px}.hero-art{max-width:360px}}
 
 /* ---------- Shared section heading ---------- */
 .mid{text-align:center;max-width:760px;margin:0 auto 48px}.mid h2{margin-bottom:0}
